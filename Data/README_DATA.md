@@ -37,9 +37,8 @@ To make a file again, set `flag_save_data = 1` and a new `file_name` in the scri
 | `vec_tracking_avar` | 15 x 7854 | Allan variance of the tracking error, one column per time sample |
 | `vec_true_avar` | 15 x 7854 | the same for the true error |
 
-## How the table was checked (2026-12-24)
+## How the table was checked (2026-12-24 and 2026-12-25)
 
 - **AVAR files:** the tracking values at 12 of the 7854 time samples were computed again for all 6 files. They agree to about 13 digits.
-- **MSE files with drift (6):** they follow the exact relation that links simulations with the same random numbers and the labelled settings, to about 14 digits. The full runs were not repeated, and the number of runs averaged (100 in the script) is not confirmed.
-- **MSE file without drift:** the noise level computed from its first iteration fits its name. Not checked further.
+- **MSE files (7):** all seven were computed again in full on 2026-12-25, with the labelled settings, 100 runs and 32768 iterations. They match to about 14 digits. That run used MATLAB's `filter` in place of the script's loop over the samples, and got the six files with drift from one simulation as weighted sums (the simulation is linear). On a short case it agrees with the script to about 14 digits. The log is `Documents/Claude/long_runs.md`.
 - **Reset files:** both files of 2025 were computed again in full on 2026-12-25 (100 runs of 32768 iterations), and match to about 16 decimals. The same run made the corrected file, so the three differ only in what happens at a reset. That run used MATLAB's `filter` in place of the script's loop over the samples; on a short case the two agree to about 16 decimals.
