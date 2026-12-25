@@ -32,6 +32,8 @@
 %   % * The iteration at a reset is no longer skipped in
 %   %   script_resetILC_InDrift_OutWhiteNoise (2026_12_24)
 %   % * A quick test, script_test_ILC_scripts
+%   % * Four fcn_AVAR_ functions come from AllanVarianceClassLibrary
+%   %   (dependencies.json); this repo's old copies are in Archive
 
 % TO-DO:
 %

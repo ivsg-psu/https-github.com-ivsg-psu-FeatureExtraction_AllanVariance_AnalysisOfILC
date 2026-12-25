@@ -59,7 +59,7 @@ If Satya's thesis uses the "Prev-reset" curve, its values just after each reset 
 
 ## 4. How to repeat the check
 
-With `Functions` as the current folder, `script_test_ILC_scripts` tests the reset in its case 90001. With the old skip put back in a copy of the script, that case fails.
+After `script_demo_AnalysisOfILC` has run once, `script_test_ILC_scripts` tests the reset in its case 90001. With the old skip put back in a copy of the script, that case fails.
 
 **How the full run was made and checked.** The script itself would take hours, so the run (19 minutes) used MATLAB's `filter` in place of the loop over the samples, which does the same sums.
 1. On a short case (300 iterations, 2 runs) it matched the script to about 16 decimals.

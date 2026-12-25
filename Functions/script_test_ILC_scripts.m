@@ -4,7 +4,9 @@
 % its results are checked against known answers. The scripts are not changed.
 % The whole test takes well under a minute.
 %
-% How to run: make Functions the current folder, then type
+% How to run: first run script_demo_AnalysisOfILC from the repo root (it
+% puts the folders and the AllanVarianceClassLibrary functions on the
+% path), then type
 %       script_test_ILC_scripts
 % It ends with ALL CASES PASSED, or stops at the first failure.
 %
@@ -18,6 +20,11 @@
 % 2026_12_24, drafted with Claude
 % - In script_test_ILC_scripts
 %   % * Wrote the test (W005), with the skipped reset as its BUG case (W002)
+%
+% 2026_12_25, drafted with Claude
+% - In script_test_ILC_scripts
+%   % * How to run: the demo script comes first, since four fcn_AVAR_
+%   %   functions now come from AllanVarianceClassLibrary (W004)
 
 %% TO-DO:
 % (none)
@@ -155,7 +162,7 @@ function results = fcn_INTERNAL_runShortened(scriptName, replacements, resultNam
 
 scriptFile = which(scriptName);
 if isempty(scriptFile)
-    error('%s is not on the path. Make Functions the current folder.', scriptName);
+    error('%s is not on the path. Run script_demo_AnalysisOfILC first.', scriptName);
 end
 fid = fopen(scriptFile,'r','n','UTF-8');
 scriptText = fread(fid,'*char')';

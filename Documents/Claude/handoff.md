@@ -1,10 +1,10 @@
-# Handoff — 2026-12-24 23:55 ET
-Was doing: W002 (reset script), W001 (README), W003 (data sources), W005 (test); all built and tested, waiting for Sean's review and merge.
-Files touched (uncommitted): none after the batch's commit on `claude/2026-12-24-kit-add` (see git log); the branch also holds the setup commit
+# Handoff — 2026-12-25 01:03 ET
+Was doing: the unattended night's plan (rules: `Requests\_Kit\UNATTENDED_2026-12-25.md`). Done and pushed: corrected reset results, template v1.10, three draft demos, the switch to AllanVarianceClassLibrary.
+Files touched (uncommitted): none after the last commit on `claude/2026-12-25-reset-rerun` (see git log)
 Running now: nothing
-Next step: act on Sean's answers to Q005 (full reset simulation) and Q007 (CLAUDE.md lines); after the merge, start a new branch from origin/main.
-Open questions: Q005, Q006 (paper or thesis), Q007
-Waiting on the user: the merge, with the README review; Q005 to Q007. Waiting on AllanVarianceClassLibrary: REQ_AnalysisOfILC_W004
-Gotchas found this session: CLAUDE.md is partly out of date until Q007 is answered (W006). The simulation is linear, so a filter() version rebuilds the AVAR data in about 30 s: `Project_AnalysisOfILC\scratch\claudeRun_w003_dataSources.m`.
-Commit message ready: none (used for the batch's commit)
+Next step: W009, the one full rerun of the 2025 error files, when fewer than 5 MATLABs run. Read `long_runs.md` first; a reminder in the session looks again at 1:23 AM.
+Open questions: Q009 (plot script), Q010 (CLAUDE.md lines)
+Waiting on the user: Q009, Q010, T001 (watch the demos), the README review, the merge (held until Sean is back). Waiting on AllanVarianceClassLibrary: REQ_AnalysisOfILC_W010
+Gotchas found this session: `script_demo_AnalysisOfILC` must run once per MATLAB session before the study scripts, since the library is in `Utilities/`. CLAUDE.md does not say so yet (Q010).
+Commit message ready: none
 Context not carried over: none

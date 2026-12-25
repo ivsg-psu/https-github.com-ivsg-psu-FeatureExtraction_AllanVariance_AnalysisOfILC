@@ -42,7 +42,7 @@ Learning lowers the error at first. After that the controller also follows the d
 
 ## Getting Started
 
-You need MATLAB with the Statistics and Machine Learning Toolbox (the noise functions use `normrnd`). No other repository is needed. The plot scripts and the test, which runs short versions of the simulations, were last run in R2025b.
+You need MATLAB with the Statistics and Machine Learning Toolbox (the noise functions use `normrnd`), and an internet connection for the first run. The plot scripts and the test, which runs short versions of the simulations, were last run in R2025b.
 
 1. Clone the repository:
 
@@ -52,7 +52,7 @@ You need MATLAB with the Statistics and Machine Learning Toolbox (the noise func
 
    Git names the folder after the repository, with minus signs in it. The demo script warns about them, as they can cause errors in some MATLAB functions; add a folder name of your own, such as `AnalysisOfILC`, at the end of the command to avoid that.
 
-2. In MATLAB, run `script_demo_AnalysisOfILC` from the root folder. It puts the repository's folders on the path and opens a menu of short [demos](#demos).
+2. In MATLAB, run `script_demo_AnalysisOfILC` from the root folder. The first time, it downloads the [libraries](#dependencies) into `Utilities`. It puts all folders on the path and opens a menu of short [demos](#demos). Run it once in each MATLAB session, before the study scripts.
 3. To run the study scripts themselves, start with the simplest case, which takes a few seconds:
 
    ```matlab
@@ -77,12 +77,17 @@ You need MATLAB with the Statistics and Machine Learning Toolbox (the noise func
 - `Figures/`: the finished figures, as `.eps` and `.fig`
 - `Images/`: the pictures shown in this README and in `Documents/`
 - `Documents/`: notes and design documents
-- `Installer/`: the function that downloads other IVSG libraries, when `dependencies.json` lists any
+- `Archive/`: old code, kept as a record and not on the path
+- `Installer/`: the function that downloads the libraries listed in `dependencies.json`
 - `Utilities/`: made by the installer for those libraries; not part of the repository
 
 ## Dependencies
 
-`dependencies.json` lists the IVSG libraries this repository needs. It is empty now, so nothing is downloaded.
+`dependencies.json` lists the IVSG library this repository needs:
+
+- [AllanVarianceClassLibrary](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary): the Allan variance functions.
+
+The installer adds [DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools), which it needs itself. Both are downloaded as their latest release; without an internet connection, the installed release is used.
 
 ## Demos
 
@@ -117,16 +122,15 @@ The settings are at the top of each script:
 
 ## Functions
 
-These six functions are copies. Their home is the IVSG repository AllanVarianceClassLibrary, where fixes are made. Type `help` and a name for its inputs and outputs.
+Type `help` and a name for a function's inputs and outputs.
 
-| Function | What it does |
-|---|---|
-| `fcn_AVAR_favar` | Allan variance of regularly sampled data, by a fast algorithm |
-| `fcn_AVAR_avarRandomWalk` | Allan variance of a random walk, from theory |
-| `fcn_AVAR_avarWhiteNoise` | Allan variance of white noise, from theory |
-| `fcn_AVAR_generateRandomWalk` | makes a random walk |
-| `fcn_AVAR_generateWhiteNoise` | makes white noise |
-| `fcn_AVAR_checkInputsToFunctions` | checks the inputs of the functions above |
+| Function | What it does | Where it is |
+|---|---|---|
+| `fcn_AVAR_favar` | Allan variance of regularly sampled data, by a fast algorithm | AllanVarianceClassLibrary |
+| `fcn_AVAR_avarRandomWalk` | Allan variance of a random walk, from theory | AllanVarianceClassLibrary |
+| `fcn_AVAR_checkInputsToFunctions` | checks the inputs of these functions | AllanVarianceClassLibrary |
+| `fcn_AVAR_generateRandomWalk` | makes a random walk | `Functions/` |
+| `fcn_AVAR_generateWhiteNoise` | makes white noise | `Functions/` |
 
 Three more functions play the demos: `fcn_AnalysisOfILC_demoPanels`, `fcn_AnalysisOfILC_demoMenu` and `fcn_AnalysisOfILC_demoIcon`. They are copies from the IVSG template.
 
@@ -138,7 +142,7 @@ Three more functions play the demos: `fcn_AnalysisOfILC_demoPanels`, `fcn_Analys
 
 ## Testing
 
-With `Functions` as the current folder:
+After `script_demo_AnalysisOfILC` has run once:
 
 ```matlab
 script_test_ILC_scripts
