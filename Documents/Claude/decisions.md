@@ -1,0 +1,28 @@
+# Decisions: AnalysisOfILC
+<!-- Kit v0.9. Append-only: add entries at the bottom; never edit an old one. To change a decision, add a new entry that says "supersedes D###". Decisions in the words of the person who made them. -->
+
+## Entry format
+
+```
+## D### · YYYY-MM-DD HH:MM ET · <who decided>
+<What was decided.>  ← <Q-ID or S-ID it answers, if any>
+Why: <reason>
+Affects: <W-IDs, files, skills>
+```
+
+---
+
+## D001 · 2026-12-24 · Sean Brennan (sbrennan@psu.edu)
+Set up this repo from Claude_BrennanStarterKit with profiles core, matlab.
+Why: uniform behavior across projects.
+Affects: CLAUDE.md, .claude/, Documents/Claude/.
+
+## D002 · 2026-12-24 · Sean Brennan, relayed by the Kit's session (recorded 23:26 ET; not Sean's own words)
+No private files in the AllanVariance repos, so the Never-open list is empty.  ← Kit Q316 A
+Why: not given in the relay.
+Affects: CLAUDE.md, Never open.
+
+## D003 · 2026-12-24 · Sean Brennan, relayed by the Kit's session (recorded 23:26 ET; not Sean's own words)
+AllanVarianceClassLibrary is the home of the shared `fcn_AVAR_` functions; copies in this repo follow it.  ← Kit Q322 A
+Why: not given in the relay.
+Affects: CLAUDE.md (Single sources, Related repos), W004, W005.
