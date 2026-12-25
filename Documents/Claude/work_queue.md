@@ -15,26 +15,10 @@ Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
 - **The night's rules**: `Requests\_Kit\UNATTENDED_2026-12-25.md`: work alone, one branch (`claude/2026-12-25-reset-rerun`), no merge until Sean is back.
 
 ## Priorities
-*As of: 2026-12-25 01:02*
+*As of: 2026-12-25 01:53. The night's plan is done; everything below waits for Sean. Start with `Documents/Documentation_AnalysisOfILC_review_2026-12-25.md`.*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The error files of 2025 are confirmed by one full rerun
-*Seven saved files fit their labelled settings, but the full simulation was never repeated. The short version is tested and matches the study script.*
-- **Status:** Now
-- **Goal:** G1
-- **What:** The seven `Data/20250209_…` files, in one pass.
-- **Why:** The thesis figures are drawn from them.
-- **How:** `scratch\claudeRun_w009_driftFiles.m`, once, logged as row 2 of `long_runs.md`. To start it: write "no" in `scratch\w009_shortOnly.txt`.
-- **Then:** `Data/README_DATA.md` says what was confirmed. No saved file changes.
-- **Next by:** Claude
-- **Next:** Start it when fewer than 5 MATLABs run on the computer.
-- **Sean's part:** Unattended: none
-- **Duration:** Claude 1 to 2.5 hours of computing (estimated)
-- **Can start:** when the computer is less busy
-- **As of:** 2026-12-25 01:02
-- **ID:** W009
-
-### #2 Sean decides how the corrected reset results are used
+### #1 Sean decides how the corrected reset results are used
 *The full simulation with the corrected script is done. The new data and figures are beside the old ones; the study's conclusion does not change.*
 - **Status:** Waiting
 - **Goal:** G1
@@ -51,7 +35,7 @@ Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
 - **As of:** 2026-12-25 01:02
 - **ID:** W002
 
-### #3 The three demos are clear to a new viewer
+### #2 The three demos are clear to a new viewer
 *Written and run hidden; Claude looked at a picture of every panel. Nobody has watched them on screen.*
 - **Status:** Waiting
 - **Goal:** G2
@@ -68,7 +52,7 @@ Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
 - **As of:** 2026-12-25 01:02
 - **ID:** W008
 
-### #4 The README is reviewed by Sean
+### #3 The README is reviewed by Sean
 *The new README was merged with MRG1; this branch adds the demo script, the demos and the library.*
 - **Status:** Waiting
 - **Goal:** G2
@@ -84,23 +68,6 @@ Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
 - **Waits on:** Sean's review
 - **As of:** 2026-12-25 01:02
 - **ID:** W001
-
-### #5 The library's input check no longer prints a warning
-*`fcn_AVAR_avarRandomWalk` prints a long DebugTools warning once per session. The results are right.*
-- **Status:** Blocked
-- **Goal:** G2
-- **What:** A type text in the library that DebugTools does not read in full. It shows in demo 2 and in one plot script.
-- **Why:** A demo should print nothing, and a warning worries a new user.
-- **How:** The fix belongs to the library.
-- **Then:** The next release brings it here by itself, at the next run of the demo script.
-- **Next by:** AllanVarianceClassLibrary
-- **Next:** Answer REQ_AnalysisOfILC_W010.
-- **Sean's part:** Unattended: none
-- **Duration:** Claude 5 min to check
-- **Can start:** after the library's next release
-- **Waits on:** AllanVarianceClassLibrary: REQ_AnalysisOfILC_W010
-- **As of:** 2026-12-25 01:02
-- **ID:** W010
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -141,7 +108,9 @@ Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
 - **Q004** (may sessions here read the AllanVarianceClassLibrary folder?): withdrawn; W004 used the library's release instead.
 
 ## Finished (newest first)
-- 2026-12-25 W004: the Allan variance functions come from AllanVarianceClassLibrary, release AVAR_2026_12_25 (Sean, Q008 A). Same results as the 4 copies, to the last bit; the copies are in `Archive/`. `fcn_AVAR_generateRandomWalk` and `fcn_AVAR_generateWhiteNoise` stay: the library does not have them.
+- 2026-12-25 W010: the library's input check no longer prints a warning, in release AVAR_2026_12_25b. Checked here: demo 2 and the plot script print none, and the quick test passes.
+- 2026-12-25 W009: the seven error files of 2025 match one full rerun to about 14 digits; commit 5526ead.
+- 2026-12-25 W004: the Allan variance functions come from AllanVarianceClassLibrary, release AVAR_2026_12_25, then AVAR_2026_12_25b (Sean, Q008 A); commit ca11675. Same results as the 4 copies, to the last bit; the copies are in `Archive/`. `fcn_AVAR_generateRandomWalk` and `fcn_AVAR_generateWhiteNoise` stay: the library does not have them.
 - 2026-12-25 W007: the repo follows the IVSG template v1.10; commit 8eae350.
 - 2026-12-25 W006: `CLAUDE.md` updated after the batch of 2026-12-24 (Sean, Q007 A); commit be7637c.
 - 2026-12-24 W003: `Data/README_DATA.md` says which script and settings make each data file, and the 3 simulation scripts have a save switch; merged as 89bf67d.
