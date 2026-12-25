@@ -7,7 +7,6 @@
 1. Section 1: the corrected reset results (then Q009).
 2. Section 3: watch the three draft demos (T001).
 3. `README.md`: is the purpose right, and is anything missing?
-4. Q010: `CLAUDE.md`.
 
 ## 1. The corrected reset results
 
@@ -59,7 +58,7 @@ Run `script_demo_AnalysisOfILC` from the repo root, and click each demo. Claude 
 
 ## 5. Plan
 
-After Sean's answers: the plot script (Q009), `CLAUDE.md` (Q010), and changes to the demos and the README. Then the merge.
+After Sean's answers: the plot script (Q009), and changes to the demos and the README. Then the merge.
 
 ## Tests for the user
 
@@ -76,10 +75,7 @@ After Sean's answers: the plot script (Q009), `CLAUDE.md` (Q010), and changes to
   - (A) Yes: Claude changes the file name in its two lines; the 2025 data and figures stay in the repo as the record. *Recommended*
   - (B) No: the plot script keeps drawing the 2025 data, as in the thesis work.
 
-- **Q010.** May Claude update the lines of `CLAUDE.md` that the night's work made out of date? The new text is in `Documents/Claude/work_queue.md`, "Set aside for Sean".
-  - (A) Yes, on this branch, before the merge. *Recommended*
-  - (B) No: Sean edits them.
-
 ## Change log
 
 - 2026-12-25 1:53 AM, Claude: written at the end of the unattended work.
+- 2026-12-25 2:41 AM, Sean Brennan, Q010 (may Claude update `CLAUDE.md` for the night's work?): "Yes, update it" (D011). Done on the same branch.

@@ -1,5 +1,5 @@
 # Work queue: AnalysisOfILC   (updated 2026-12-25)
-Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
+Next IDs: Q011 · S001 · W011 · D012 · T002 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,7 +15,7 @@ Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
 - **The night's rules**: `Requests\_Kit\UNATTENDED_2026-12-25.md`: work alone, one branch (`claude/2026-12-25-reset-rerun`), no merge until Sean is back.
 
 ## Priorities
-*As of: 2026-12-25 01:53. The night's plan is done; everything below waits for Sean. Start with `Documents/Documentation_AnalysisOfILC_review_2026-12-25.md`.*
+*As of: 2026-12-25 02:42. The night's plan is done; everything below waits for Sean. Start with `Documents/Documentation_AnalysisOfILC_review_2026-12-25.md`.*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Sean decides how the corrected reset results are used
@@ -74,11 +74,6 @@ Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q009** Should `script_plot_InDrift_OutWhiteNoise` load the corrected Prev-reset data (`20261225_…_Reset.mat`) from now on (W002)? (A) Yes: Claude changes the file name in its two lines; the 2025 data and figures stay in the repo as the record. (B) No: the plot script keeps drawing the 2025 data, as in the thesis work. Assumed for now: (B), nothing changed.
-- **Q010** May Claude update the lines of `CLAUDE.md` that the night's work made out of date (listed under Set aside)? (A) Yes, on this branch, before the merge. (B) No: Sean edits them. Assumed for now: nothing changed.
-
-### Set aside for Sean
-*Steps left out during the night because they would prompt, or need a decision.*
-- `CLAUDE.md`, waiting for Q010. New text for four places: **Commands**, "Demo: run `script_demo_AnalysisOfILC` from the repo root, once per MATLAB session and before the study scripts; it installs the library and opens a menu of 3 draft demos"; **Layout**, `DemoScripts/`, `Installer/`, `Archive/`, `dependencies.json` and the 3 `fcn_AnalysisOfILC_demo…` functions, in place of "No demo script, installer"; **Single sources** and **Related repos**, the library is installed, and only `fcn_AVAR_generateRandomWalk` and `fcn_AVAR_generateWhiteNoise` are this repo's own; **Gotchas**, "use `20261225_…_Reset.mat` in place of the 2025 file".
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -108,6 +103,7 @@ Next IDs: Q011 · S001 · W011 · D011 · T002 · B001 · L001 · R001
 - **Q004** (may sessions here read the AllanVarianceClassLibrary folder?): withdrawn; W004 used the library's release instead.
 
 ## Finished (newest first)
+- 2026-12-25 `CLAUDE.md` updated for the night's work (Sean, Q010, D011); commit: see git log.
 - 2026-12-25 W010: the library's input check no longer prints a warning, in release AVAR_2026_12_25b. Checked here: demo 2 and the plot script print none, and the quick test passes.
 - 2026-12-25 W009: the seven error files of 2025 match one full rerun to about 14 digits; commit 5526ead.
 - 2026-12-25 W004: the Allan variance functions come from AllanVarianceClassLibrary, release AVAR_2026_12_25, then AVAR_2026_12_25b (Sean, Q008 A); commit ca11675. Same results as the 4 copies, to the last bit; the copies are in `Archive/`. `fcn_AVAR_generateRandomWalk` and `fcn_AVAR_generateWhiteNoise` stay: the library does not have them.

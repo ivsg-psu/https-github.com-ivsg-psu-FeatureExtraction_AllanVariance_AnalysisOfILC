@@ -57,3 +57,7 @@ Affects: CLAUDE.md, W006.
 ## D010 · 2026-12-25 00:40 ET · Sean Brennan
 Q008 "A: Yes, both": during the night, the IVSG installer may download the released AllanVarianceClassLibrary, and DebugTools, from GitHub into the git-ignored `Utilities/` folder.  ← Q008
 Affects: W004, dependencies.json.
+
+## D011 · 2026-12-25 02:41 ET · Sean Brennan
+"Yes, update it": Claude updates `CLAUDE.md` for the night's work, on `claude/2026-12-25-reset-rerun`, before the merge.  ← Q010
+Affects: CLAUDE.md.
