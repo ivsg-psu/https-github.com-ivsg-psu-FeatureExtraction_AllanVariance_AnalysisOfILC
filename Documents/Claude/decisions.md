@@ -53,3 +53,7 @@ Affects: README.md, CLAUDE.md (Purpose), W001.
 ## D009 · 2026-12-25 00:25 ET · Sean Brennan
 "Q007 (A)": Claude updates the lines of CLAUDE.md that the batch of 2026-12-24 made out of date, on the same branch, before the merge.  ← Q007
 Affects: CLAUDE.md, W006.
+
+## D010 · 2026-12-25 00:40 ET · Sean Brennan
+Q008 "A: Yes, both": during the night, the IVSG installer may download the released AllanVarianceClassLibrary, and DebugTools, from GitHub into the git-ignored `Utilities/` folder.  ← Q008
+Affects: W004, dependencies.json.

@@ -33,6 +33,8 @@ octave-workspace
 
 # Folders
 Utilities/
+# The demo menu's memory of which demos were shown
+Data/answersSoFar_*.mat
 
 # --- Claude_BrennanStarterKit (core) ---
 # Personal Claude notes and settings for this repo (one per computer and person)

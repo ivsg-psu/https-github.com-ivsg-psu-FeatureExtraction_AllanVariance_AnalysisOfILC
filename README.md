@@ -7,10 +7,13 @@ When should a controller that learns from its own mistakes forget what it has le
 - [About the Project](#about-the-project)
 - [Getting Started](#getting-started)
 - [Repo Structure](#repo-structure)
+- [Dependencies](#dependencies)
+- [Demos](#demos)
 - [Scripts](#scripts)
 - [Functions](#functions)
 - [Saved Results](#saved-results)
 - [Testing](#testing)
+- [Release notes](#release-notes)
 - [License](#license)
 - [Contact](#contact)
 
@@ -33,7 +36,7 @@ Learning lowers the error at first. After that the controller also follows the d
 
 **Allan variance** measures how much averages over a given number of iterations still change from one group to the next. In plot (b) below it first falls, as averaging removes noise, and then rises, as the drift takes over. With more drift, both the lowest Allan variance in (b) and the start of the growing error in (a) come after fewer iterations.
 
-![Top: the true mean squared error against the iteration number for four amounts of drift. Bottom: the Allan variance against the correlation interval for the same four](Images/ilc_avarReset_DriftVar.png)
+![Top: the true mean squared error against the iteration number for four amounts of drift. Bottom: the Allan variance against the correlation interval for the same four](Images/script_plot_InDrift_OutWhiteNoise_AVAR.png)
 
 *Made by `script_plot_InDrift_OutWhiteNoise_AVAR` from the saved results. C_rw is the random walk coefficient.*
 
@@ -47,29 +50,49 @@ You need MATLAB with the Statistics and Machine Learning Toolbox (the noise func
    git clone https://github.com/ivsg-psu/https-github.com-ivsg-psu-FeatureExtraction_AllanVariance_AnalysisOfILC
    ```
 
-2. In MATLAB, make the `Functions` folder the current folder. The plot scripts look for the data in `../Data`, so they only work from there.
-3. Run the simplest case, which takes a few seconds:
+   Git names the folder after the repository, with minus signs in it. The demo script warns about them, as they can cause errors in some MATLAB functions; add a folder name of your own, such as `AnalysisOfILC`, at the end of the command to avoid that.
+
+2. In MATLAB, run `script_demo_AnalysisOfILC` from the root folder. It puts the repository's folders on the path and opens a menu of short [demos](#demos).
+3. To run the study scripts themselves, start with the simplest case, which takes a few seconds:
 
    ```matlab
    script_classicalILC_InZeroDrift_OutZeroNoise
    ```
 
-4. Plot the saved results:
+4. To plot the saved results, make the `Functions` folder the current folder first; the plot scripts look for the data in `../Data`:
 
    ```matlab
    script_plot_InDrift_OutWhiteNoise
    script_plot_InDrift_OutWhiteNoise_AVAR
    ```
 
-**Before you run a script:** each one starts by clearing the workspace and closing all figures.
+**Before you run a study script:** each one starts by clearing the workspace and closing all figures.
 
 ## Repo Structure
 
-- `Functions/`: the scripts, the noise and Allan variance functions, and the test
+- `script_demo_AnalysisOfILC.m`: the demo script, run first
+- `DemoScripts/`: the demos its menu runs
+- `Functions/`: the study scripts, the noise and Allan variance functions, the functions that play the demos, and the tests
 - `Data/`: the saved results that the plot scripts load; `Data/README_DATA.md` describes each file
 - `Figures/`: the finished figures, as `.eps` and `.fig`
 - `Images/`: the pictures shown in this README and in `Documents/`
 - `Documents/`: notes and design documents
+- `Installer/`: the function that downloads other IVSG libraries, when `dependencies.json` lists any
+- `Utilities/`: made by the installer for those libraries; not part of the repository
+
+## Dependencies
+
+`dependencies.json` lists the IVSG libraries this repository needs. It is empty now, so nothing is downloaded.
+
+## Demos
+
+`script_demo_AnalysisOfILC` opens a menu of these. Each plays as panels you can step through. They are drafts (2026-12-25), not yet reviewed.
+
+| Demo | What it shows | Explanation |
+|---|---|---|
+| `script_demo_AnalysisOfILC_learnFromError` | a controller learns a task by repeating it | [learnFromError](Documents/Documentation_AnalysisOfILC_DemoExplanation_learnFromError.md) |
+| `script_demo_AnalysisOfILC_whenToReset` | noise, drift, and how long learning helps | [whenToReset](Documents/Documentation_AnalysisOfILC_DemoExplanation_whenToReset.md) |
+| `script_demo_AnalysisOfILC_resetLearning` | two ways to reset, and what each one costs | [resetLearning](Documents/Documentation_AnalysisOfILC_DemoExplanation_resetLearning.md) |
 
 ## Scripts
 
@@ -105,11 +128,13 @@ These six functions are copies. Their home is the IVSG repository AllanVarianceC
 | `fcn_AVAR_generateWhiteNoise` | makes white noise |
 | `fcn_AVAR_checkInputsToFunctions` | checks the inputs of the functions above |
 
+Three more functions play the demos: `fcn_AnalysisOfILC_demoPanels`, `fcn_AnalysisOfILC_demoMenu` and `fcn_AnalysisOfILC_demoIcon`. They are copies from the IVSG template.
+
 ## Saved Results
 
 `Data/README_DATA.md` lists which script and settings made each file.
 
-**Known issue:** the saved "Prev-reset" results were made before a fault in the reset script was fixed, and have no values at the resets. `Documents/Documentation_AnalysisOfILC_resetFix.md` shows the effect.
+**Known issue:** the "Prev-reset" results of 2025 (`20250218_…_Reset.mat`, and the figures `ilc_TrueMSE_Reset` and `ilc_TrueMSE_Reset2`) were made before a fault in the reset script was fixed, and have no values at the resets. The corrected results are beside them, with 20261225 in their names. `Documents/Documentation_AnalysisOfILC_resetFix.md` shows the difference.
 
 ## Testing
 
@@ -119,7 +144,11 @@ With `Functions` as the current folder:
 script_test_ILC_scripts
 ```
 
-It runs short versions of the five simulation scripts, checks them against known answers in a few seconds, and ends with `ALL CASES PASSED`.
+It runs short versions of the five simulation scripts, checks them against known answers in a few seconds, and ends with `ALL CASES PASSED`. The demo functions have test scripts of their own, named `script_test_fcn_AnalysisOfILC_…`.
+
+## Release notes
+
+There is no release yet. The revision history in `script_demo_AnalysisOfILC.m` lists the changes in progress.
 
 ## License
 
