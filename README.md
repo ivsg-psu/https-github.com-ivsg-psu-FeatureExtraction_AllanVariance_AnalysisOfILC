@@ -129,4 +129,4 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 Sean Brennan - sbrennan@psu.edu
 
-The simulations were written by Satya Prasad.
+The simulations were written by Satya Prasad, as part of the work for Satya's thesis.

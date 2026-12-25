@@ -41,3 +41,15 @@ Affects: W002, `Functions/script_resetILC_InDrift_OutWhiteNoise.m`.
 Claude writes a new README from the scripts, and Sean reviews it.  ← Q001 (A) (Kit Q325, Q327)
 Why: not given in the relay.
 Affects: W001, README.md.
+
+## D007 · 2026-12-25 00:24 ET · Sean Brennan
+"Q005 A: run it": the corrected reset simulation is run in full and saved under new names beside the old files; Sean compares before anything is replaced.  ← Q005
+Affects: W002, Data/, Figures/.
+
+## D008 · 2026-12-25 00:25 ET · Sean Brennan
+"Q006 - this code is for Satya's thesis"  ← Q006
+Affects: README.md, CLAUDE.md (Purpose), W001.
+
+## D009 · 2026-12-25 00:25 ET · Sean Brennan
+"Q007 (A)": Claude updates the lines of CLAUDE.md that the batch of 2026-12-24 made out of date, on the same branch, before the merge.  ← Q007
+Affects: CLAUDE.md, W006.

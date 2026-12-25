@@ -17,8 +17,8 @@
 
 ## Purpose
 Simulates iterative learning control (ILC: a controller that repeats the same task and corrects its input from the last try's error) on a small linear plant whose reference drifts from one iteration to the next (random walk) and whose output is measured with white noise. It compares classical ILC with ILC that is reset, and uses Allan variance (AVAR) over the iterations to choose when to reset. (from the script headers, `Functions/script_plot_InDrift_OutWhiteNoise.m:2-6`, and commit 293baef, "AVAR to predict when to reset ILC")
-- For whom, and which paper or thesis it belongs to: waiting on Sean (Q002).
-- State: research scripts by Satya Prasad, last changed 2025-02-23 (from git log). `README.md` describes another repo (W001).
+- The code is for Satya Prasad's thesis (Sean, D008).
+- State: research scripts by Satya Prasad (February 2025); the reset script was corrected on 2026-12-24 (`Documents/Documentation_AnalysisOfILC_resetFix.md`).
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -27,32 +27,31 @@ Simulates iterative learning control (ILC: a controller that repeats the same ta
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-None of these has been run by Claude; they are read from the code.
 - Demo: none. The lightest start is `script_classicalILC_InZeroDrift_OutZeroNoise`, with `Functions/` as MATLAB's current folder: 20 iterations, no `fcn_` calls. (from that file)
 - Plots from the saved data: `script_plot_InDrift_OutWhiteNoise` and `script_plot_InDrift_OutWhiteNoise_AVAR`, also with `Functions/` as the current folder, because they add `'../Data'` to the path. (from `Functions/script_plot_InDrift_OutWhiteNoise.m:17`)
-- Tests: none; the test scripts that the function headers name are not in this repo (W005).
-- Rebuilding the saved data: no committed script does it as it stands (W003).
+- Test: `script_test_ILC_scripts`, with `Functions/` as the current folder; a few seconds, ends with ALL CASES PASSED. Run it before each commit that changes a script. It covers the 5 simulation scripts; tests of the `fcn_AVAR_` functions belong to AllanVarianceClassLibrary.
+- Rebuilding the saved data: `flag_save_data = 1` in the script and with the settings that `Data/README_DATA.md` lists; hours for the MSE and reset files.
 
 ## Layout (only what differs from the profile's standard)
 (from `git ls-files`)
-- `Functions/`: 7 scripts (4 `script_classicalILC_…`, 1 `script_resetILC_…`, 2 `script_plot_…`) and 6 `fcn_AVAR_` functions.
-- `Data/`: 15 `.mat` results. Names read `<date>_InDrift<random walk coefficient>_OutWhite<noise power spectral density>`, with `p` for the decimal point; the ending `_AVAR` marks Allan variance results, `_Reset` and `_Reset2` the reset runs.
-- `Figures/`: the finished figures, `.eps` with `.fig` (or `.png`); used instead of the standard `Images/`.
-- No demo script, installer, `Utilities/` or test runner.
+- `Functions/`: 7 scripts (4 `script_classicalILC_…`, 1 `script_resetILC_…`, 2 `script_plot_…`), their test `script_test_ILC_scripts` and 6 `fcn_AVAR_` functions.
+- `Data/`: the `.mat` results, each described in `Data/README_DATA.md`. Names read `<date>_InDrift<random walk coefficient>_OutWhite<noise power spectral density>`, with `p` for the decimal point; the ending `_AVAR` marks Allan variance results, `_Reset` and `_Reset2` the reset runs.
+- `Figures/`: the finished figures, `.eps` with `.fig` (or `.png`). `Images/` holds only the pictures shown in the README and in `Documents/`.
+- No demo script, installer or `Utilities/`.
 
 ## Single sources ("one list in one place")
 - The shared `fcn_AVAR_` functions: AllanVarianceClassLibrary; the 6 copies here follow it (D003).
 - Input types and their error messages: `Functions/fcn_AVAR_checkInputsToFunctions.m`. (from that file)
-- Not single: the plant (`A`, `B`, `C`, `D`), the reference input and the sampling values are repeated in all 5 ILC scripts; a change goes into each. (from `Functions/script_resetILC_InDrift_OutWhiteNoise.m:25-53` and the 4 `script_classicalILC_…` files)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
+- Not single: the plant (`A`, `B`, `C`, `D`), the reference input and the sampling values are repeated in all 5 ILC scripts; a change goes into each. (from `Functions/script_resetILC_InDrift_OutWhiteNoise.m` and the 4 `script_classicalILC_…` files)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
-- Units: time in s, sampling frequency 50 Hz, the signal in a generic `unit`; noise power spectral density in unit^2 s, random walk coefficient in unit/sqrt(s). No spatial axes. (from `Functions/script_resetILC_InDrift_OutWhiteNoise.m:25-35`)
+- Units: time in s, sampling frequency 50 Hz, the signal in a generic `unit`; noise power spectral density in unit^2 s, random walk coefficient in unit/sqrt(s). No spatial axes. (from `Functions/script_resetILC_InDrift_OutWhiteNoise.m`, its first settings)
 - Correlation intervals count iterations. The theory functions want correlation time, so the plot script divides by 50, the sampling frequency. (from `Functions/script_plot_InDrift_OutWhiteNoise_AVAR.m:52`)
-- "True" error leaves out the measurement noise and the drift; "tracking" error holds both. (from `Functions/script_classicalILC_InDrift_OutWhiteNoise_MSE.m:102-109`)
+- "True" error leaves out the measurement noise and the drift; "tracking" error holds both. (from the sample loop of `Functions/script_classicalILC_InDrift_OutWhiteNoise_MSE.m`)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- AllanVarianceClassLibrary: home of the shared `fcn_AVAR_` functions; this repo holds copies of 6 and follows it (D003). A fix to one goes there as a change request, not into the copy here. The copies have not been compared with it (Q004).
+- AllanVarianceClassLibrary: home of the shared `fcn_AVAR_` functions; this repo holds copies of 6 and follows it (D003). A fix to one goes there as a change request, not into the copy here. The copies have not been compared with it; they are replaced after its next release (W004).
 - No code here calls another repo. (from a search of `Functions/` for `fcn_`)
 
 ## Glossary
@@ -61,11 +60,11 @@ None of these has been run by Claude; they are read from the code.
 - Gamma: the learning gain, the share of the last error added to the input. (from `Functions/script_classicalILC_InZeroDrift_OutWhiteNoise.m:54`)
 - PRBS: pseudo-random binary sequence, the on/off reference signal. (from the same file, line 8)
 - C_rw, C_wn: in the figures, the random walk coefficient and the white noise's power spectral density.
-- Init-reset, prev-reset: reset ILC that restarts from the reference input, or goes on from the previous input. (from `Functions/script_plot_InDrift_OutWhiteNoise.m:137` and `Functions/script_resetILC_InDrift_OutWhiteNoise.m:91-94`; the match is Claude's reading, UNCONFIRMED)
+- Init-reset, prev-reset: reset ILC that restarts from the reference input, or goes on from the previous input. (`flag_reset_input` in `Functions/script_resetILC_InDrift_OutWhiteNoise.m`; the names are from the legend in `Functions/script_plot_InDrift_OutWhiteNoise.m:137`, matched to the two saved files by their values at the resets)
 
 ## Gotchas
-- Nothing here writes files when run: the only `save` is commented out (`Functions/script_classicalILC_InDrift_OutWhiteNoise_AVAR.m:163`). Switched on, it writes into the current folder; run from `Data/`, it would overwrite a tracked file.
+- Nothing here writes files when run, unless `flag_save_data = 1` in one of the 3 `InDrift` simulation scripts: it then writes `file_name` into the current folder, and stops with an error if that file exists.
 - All 7 scripts start with `clearvars`, `close all` and `clc`: they wipe the workspace and close every figure of the MATLAB they run in.
-- Large runs: the MSE and reset scripts simulate 100 runs of 2^15 iterations of about 7,850 samples; the AVAR script holds two arrays of about 4 GB each. Lower `number_of_runs` and `number_of_iterations` for a trial. (computed from `Functions/script_classicalILC_InDrift_OutWhiteNoise_AVAR.m:20-28` and `:67-68`)
+- Large runs: the MSE and reset scripts simulate 100 runs of 2^15 iterations of about 7,850 samples; the AVAR script holds two arrays of about 4 GB each. Lower `number_of_runs` and `number_of_iterations` for a trial. (computed from the settings of those scripts)
 - The noise generators call `normrnd`, which needs the Statistics and Machine Learning Toolbox. (from `Functions/fcn_AVAR_generateWhiteNoise.m:110`)
-- The reset script leaves zeros in its error results at every reset (W002).
+- `Data/20250218_InDrift0p02_OutWhite0p0004_Reset.mat` holds 0 at its 255 resets: missing values from the script before its correction, not zero error (W002).
