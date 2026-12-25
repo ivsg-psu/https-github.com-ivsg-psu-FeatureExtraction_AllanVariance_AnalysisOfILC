@@ -10,6 +10,8 @@
 %
 % Author:  Satya Prasad
 % Updated: 2025/02/10
+% Updated: 2026/12/24, drafted with Claude
+%   - Added flag_save_data in place of the commented-out save lines (W003).
 
 %% Prepare the workspace
 clearvars
@@ -32,7 +34,10 @@ dis_time_vector     = 0:length_of_iteration-1;
 %% Noise parameters
 power_spectral_density  = 4e-4; % [unit^2 s]
 random_walk_coefficient = 0.02; % [unit/sqrt(s)] 0.2, 0.1, 0.02, 0.01
-file_name = "20250210_InDrift0p02_OutWhite0p0004_AVAR.mat";
+
+%% Saving the results
+flag_save_data = 0; % 1 -> save the results as 'file_name' in the current folder
+file_name = "InDrift0p02_OutWhite0p0004_AVAR.mat"; % Name it after the settings above
 
 %% Plant definition
 A = [-0.8, -0.22;...
@@ -156,11 +161,18 @@ set(gca,'YScale','log','XScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('Correlation Interval $[Number \: of \: Iterations]$','Interpreter','latex','FontSize',18)
 
-% data.list_of_correlation_intervals = list_of_correlation_intervals;
-% data.length_of_iteration = length_of_iteration;
-% data.vec_tracking_avar = vec_tracking_avar;
-% data.vec_true_avar     = vec_true_avar;
-% save(file_name,"data");
+%% Save the results
+if 1==flag_save_data
+    if isfile(file_name)
+        error('%s already exists here. Change file_name; a saved file is never overwritten.',file_name)
+    end % NOTE: END IF statement 'isfile'
+    data.list_of_correlation_intervals = list_of_correlation_intervals;
+    data.length_of_iteration = length_of_iteration;
+    data.vec_tracking_avar = vec_tracking_avar;
+    data.vec_true_avar     = vec_true_avar;
+    save(file_name,"data");
+end % NOTE: END IF statement '1==flag_save_data'
+
 % clear data
 % load(file_name);
 % 

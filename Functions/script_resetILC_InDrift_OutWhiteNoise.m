@@ -1,4 +1,4 @@
-%%%%%%%%%%%%%%% script_classicalILC_InDrift_OutWhiteNoise.m %%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%% script_resetILC_InDrift_OutWhiteNoise.m %%%%%%%%%%%%%%%%%
 %% Purpose:
 %   To demonstrate ILC using the example from 
 %   K. L. Moore, Y. Chen and H. -S. Ahn, "Iterative Learning Control: 
@@ -10,6 +10,12 @@
 %
 % Author:  Satya Prasad
 % Updated: 2025/02/10
+% Updated: 2026/12/24, drafted with Claude
+%   - The iteration at a reset is now simulated and its error recorded. It
+%     was skipped before, so its error stayed 0 (W002, Sean Brennan's answer
+%     to Q003).
+%   - Added flag_reset_input, to choose the input used at a reset.
+%   - Added flag_save_data, to save the results the plot scripts load (W003).
 
 %% Prepare the workspace
 clearvars
@@ -21,6 +27,7 @@ number_of_iterations = 2^15;
 number_of_runs = 100;
 flag_input = 2; % 1 -> Sinusoid input, 2 -> PRBS input
 reset_iteration = 128;
+flag_reset_input = 1; % Input at a reset: 1 -> previous input (Prev-reset), 2 -> reference input (Init-reset)
 
 sampling_frequency  = 50; % Sampling frequency [Hz]
 sampling_interval   = 1/sampling_frequency; % Sampling interval/Simulation step size [s]
@@ -33,6 +40,10 @@ dis_time_vector     = 0:length_of_iteration-1;
 %% Noise parameters
 power_spectral_density  = 4e-4; % [unit^2 s]
 random_walk_coefficient = 0.02; % [unit/sqrt(s)] 0.2, 0.1, 0.02, 0.01
+
+%% Saving the results
+flag_save_data = 0; % 1 -> save the results as 'file_name' in the current folder
+file_name = "InDrift0p02_OutWhite0p0004_Reset.mat"; % Name it after the settings above
 
 %% Plant definition
 A = [-0.8, -0.22;...
@@ -89,9 +100,13 @@ for index_run = 1:number_of_runs
             % Control input for first iteration is set equal to the reference input
             control_input = reference_input;
         elseif mod(index_iter,reset_iteration)==1
-            % Control input is same as that of the previous iteration
-%             control_input = reference_input;
-            continue
+            if 1==flag_reset_input
+                % Control input is same as that of the previous iteration
+                control_input = prev_control_input;
+            else
+                % Control input starts again from the reference input
+                control_input = reference_input;
+            end % NOTE: END IF statement '1==flag_reset_input'
         else
             control_input = prev_control_input + ...
                 gamma*[prev_tracking_error(2:length_of_iteration,1); ...
@@ -124,6 +139,17 @@ for index_run = 1:number_of_runs
 end % NOTE: END FOR loop 'number_of_runs'
 tracking_error_mse = tracking_error_mse/number_of_runs;
 true_error_mse     = true_error_mse/number_of_runs;
+
+%% Save the results
+if 1==flag_save_data
+    if isfile(file_name)
+        error('%s already exists here. Change file_name; a saved file is never overwritten.',file_name)
+    end % NOTE: END IF statement 'isfile'
+    data.number_of_iterations = number_of_iterations;
+    data.tracking_error_mse   = tracking_error_mse;
+    data.true_error_mse       = true_error_mse;
+    save(file_name,"data");
+end % NOTE: END IF statement '1==flag_save_data'
 
 %% Plot the results
 figure(01)

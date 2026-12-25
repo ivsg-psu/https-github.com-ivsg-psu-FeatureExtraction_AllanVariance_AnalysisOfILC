@@ -10,6 +10,8 @@
 %
 % Author:  Satya Prasad
 % Updated: 2025/02/10
+% Updated: 2026/12/24, drafted with Claude
+%   - Added flag_save_data, to save the results the plot scripts load (W003).
 
 %% Prepare the workspace
 clearvars
@@ -32,6 +34,10 @@ dis_time_vector     = 0:length_of_iteration-1;
 %% Noise parameters
 power_spectral_density  = 4e-4; % [unit^2 s]
 random_walk_coefficient = 0.02; % [unit/sqrt(s)] 0.2, 0.1, 0.02, 0.01
+
+%% Saving the results
+flag_save_data = 0; % 1 -> save the results as 'file_name' in the current folder
+file_name = "InDrift0p02_OutWhite0p0004.mat"; % Name it after the settings above
 
 %% Plant definition
 A = [-0.8, -0.22;...
@@ -113,6 +119,17 @@ for index_run = 1:number_of_runs
 end % NOTE: END FOR loop 'number_of_runs'
 tracking_error_mse = tracking_error_mse/number_of_runs;
 true_error_mse     = true_error_mse/number_of_runs;
+
+%% Save the results
+if 1==flag_save_data
+    if isfile(file_name)
+        error('%s already exists here. Change file_name; a saved file is never overwritten.',file_name)
+    end % NOTE: END IF statement 'isfile'
+    data.number_of_iterations = number_of_iterations;
+    data.tracking_error_mse   = tracking_error_mse;
+    data.true_error_mse       = true_error_mse;
+    save(file_name,"data");
+end % NOTE: END IF statement '1==flag_save_data'
 
 %% Plot the results
 figure(01)
