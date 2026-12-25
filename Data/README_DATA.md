@@ -1,43 +1,42 @@
 # README_DATA.md
-Last update:  2022-07-08 by S. Brennan
-
-This readme is based on the IVSG README template in the repository: Errata_Tutorials_ReadmeTemplate. The goal of a readme is to guide users by providing information on how to get started, installations, Help and other information about your project. In IVSG, we typically edit markdown files (such as README.md) in Visual Code Studio (vscode) because it allows preview of the markdown. To see the preview in vscode, you can right-click on the editor Tab and select Open Preview (Ctrl+Shift+V) or use the Command Palette (Ctrl+Shift+P) to run the Markdown: Open Preview to the Side command (Ctrl+K V). In general, opening the preview to the side is easier to edit (Ctrl+K V).
+Last update: 2026-12-24, drafted with Claude
 
 ## Description
 
-Explain what data exists in this area. Your description should explain concisely - in one paragraph - the reasons for the data: what does it contain? why was it saved? who created it? Which codes or methods created the data? when? how is it typically used? when was it last updated? what are the major releases of the data? 
+These are the saved results of the iterative learning control (ILC) simulations by Satya Prasad, February 2025. The simulations take hours or a lot of memory, so the plot scripts load these files instead. Each file holds one structure, `data`.
 
-For lengthy explanations, use the wiki feature and link to it here at the bottom of the description.
+**File names:** `<date>_InDrift<random walk coefficient>_OutWhite<noise power spectral density>`, with `p` for the decimal point. `InDrift0p02_OutWhite0p0004` means a random walk coefficient of 0.02 unit/sqrt(s) and a power spectral density of 0.0004 unit^2 s.
 
----
+All files use the pseudo-random on/off reference (`flag_input = 2`) and the learning gain `gamma = 0.5`.
 
-## Getting Started
+## Which script makes which file
 
-* Which file should someone start with to see how the data is used?
+| Files | Script in `Functions/` | Settings to change | Loaded by |
+|---|---|---|---|
+| `20250209_InDrift…_OutWhite….mat` (7 files) | `script_classicalILC_InDrift_OutWhiteNoise_MSE` | `random_walk_coefficient`, `power_spectral_density` | both plot scripts |
+| `20250210_…_AVAR.mat` (6 files) | `script_classicalILC_InDrift_OutWhiteNoise_AVAR` | the same two | `script_plot_InDrift_OutWhiteNoise_AVAR` |
+| `20250218_…_Reset.mat` ("Prev-reset") | `script_resetILC_InDrift_OutWhiteNoise`, **as it was before the fix of 2026-12-24** | `flag_reset_input = 1` | `script_plot_InDrift_OutWhiteNoise` |
+| `20250219_…_Reset2.mat` ("Init-reset") | `script_resetILC_InDrift_OutWhiteNoise` | `flag_reset_input = 2` | `script_plot_InDrift_OutWhiteNoise` |
 
-### Dependencies
+To make a file again, set `flag_save_data = 1` and a new `file_name` in the script. An existing file is never overwritten.
 
-* Codes which use this data?
-* Other data that must be installed?
-* Other codes that are needed to use the data?
+**Known issue:** `20250218_InDrift0p02_OutWhite0p0004_Reset.mat` holds 0 at the 255 iterations where the learning was reset (129, 257, 385, …). Those are missing values, not zero error. See `Documents/Documentation_AnalysisOfILC_resetFix.md`.
 
-### Installing
+## What is in the files
 
-* The install instructios area should note:
+| Field | Size | Meaning |
+|---|---|---|
+| `number_of_iterations` | 1 | 32768 (MSE and reset files) |
+| `true_error_mse` | 32768 x 1 | mean squared error without the noise and the drift |
+| `tracking_error_mse` | 32768 x 1 | mean squared error as the controller sees it |
+| `list_of_correlation_intervals` | 15 x 1 | 1, 2, 4 … 16384 iterations (AVAR files) |
+| `length_of_iteration` | 1 | 7854 time samples (AVAR files) |
+| `vec_tracking_avar` | 15 x 7854 | Allan variance of the tracking error, one column per time sample |
+| `vec_true_avar` | 15 x 7854 | the same for the true error |
 
-1. what type and version of software is needed? (MATLAB 2021a, ROS Kinetic, Ubuntu 20.04LTS, Windows 11?)
-2. what file to read first?
-3. what code to execute first?
-4. how does one know that the installation worked after unning the code?
+## How the table was checked (2026-12-24)
 
-* Hopefully, this information is on the main README.md for your code repo.
-
-### Executing program
-* This area should explain how to run the code to see and confirm the data's integrity.
-
----
-## Help
-
-### Documentation
-
-- Tell the user where in the documentation to find information on how to use the data.
+- **AVAR files:** the tracking values at 12 of the 7854 time samples were computed again for all 6 files. They agree to about 13 digits.
+- **MSE files with drift (6):** they follow the exact relation that links simulations with the same random numbers and the labelled settings, to about 14 digits. The full runs were not repeated, and the number of runs averaged (100 in the script) is not confirmed.
+- **MSE file without drift:** the noise level computed from its first iteration fits its name. Not checked further.
+- **Reset files:** the pattern at the resets shows which input was used. The rest was not computed again.

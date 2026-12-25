@@ -26,3 +26,18 @@ Affects: CLAUDE.md, Never open.
 AllanVarianceClassLibrary is the home of the shared `fcn_AVAR_` functions; copies in this repo follow it.  ← Kit Q322 A
 Why: not given in the relay.
 Affects: CLAUDE.md (Single sources, Related repos), W004, W005.
+
+## D004 · 2026-12-24 by 23:45 ET · Sean Brennan, relayed by the Kit's session (clicked answers, not Sean's own words)
+Both draft goals, G1 (reproducible results) and G2 (a new reader can understand and run the repo), are accepted. The paper or thesis is still open.  ← Q002 (Kit Q325, Q327)
+Why: not given in the relay.
+Affects: work_queue.md, Goals; Q006.
+
+## D005 · 2026-12-24 by 23:45 ET · Sean Brennan, relayed by the Kit's session (clicked answers, not Sean's own words)
+The reset script simulates the iteration at a reset with the previous input and records its error. Saved files are not changed before Sean has seen which ones are affected.  ← Q003 (A) (Kit Q325, Q327)
+Why: it is what the script's comment says.
+Affects: W002, `Functions/script_resetILC_InDrift_OutWhiteNoise.m`.
+
+## D006 · 2026-12-24 by 23:45 ET · Sean Brennan, relayed by the Kit's session (clicked answers, not Sean's own words)
+Claude writes a new README from the scripts, and Sean reviews it.  ← Q001 (A) (Kit Q325, Q327)
+Why: not given in the relay.
+Affects: W001, README.md.

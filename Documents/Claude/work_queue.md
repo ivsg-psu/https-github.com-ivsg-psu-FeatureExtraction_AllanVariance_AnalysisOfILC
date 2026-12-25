@@ -1,114 +1,97 @@
 # Work queue: AnalysisOfILC   (updated 2026-12-24)
-Next IDs: Q005 · S001 · W006 · D004 · T001 · B001 · L001 · R001
+Next IDs: Q008 · S001 · W007 · D007 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
-*Two to five goals: what will be true, for whom, and what shows it is reached. Every card names one. Claude drafts them marked (draft); the user confirms.*
-- **G1 (draft) The published ILC results can be reproduced from this repo.** Done when: each data file and figure can be rebuilt by a named script, and the reset script's results are confirmed.
-- **G2 (draft) A new reader can understand and run this repo.** Done when: the README describes this repo and its run steps have been followed once.
+*Two to five goals: what will be true, for whom, and what shows it is reached. Every card names one. Claude drafts them marked (draft); the user confirms. Both accepted by Sean, 2026-12-24 (D004).*
+- **G1 The published ILC results can be reproduced from this repo.** Done when: each data file and figure can be rebuilt by a named script, and the reset script's results are confirmed.
+- **G2 A new reader can understand and run this repo.** Done when: the README describes this repo and its run steps have been followed once.
 
 ## Names
 - **ILC**: iterative learning control; the controller repeats a task and corrects its input from the last try's error.
 - **AVAR**: Allan variance, used here over iterations to choose when to reset the learning.
+- **Prev-reset, Init-reset**: at a reset, the controller keeps its previous input, or starts again from the reference input.
 - **AllanVarianceClassLibrary**: the IVSG repo that is the home of the shared `fcn_AVAR_` functions.
-- **BreakDataIntoLaps**: another IVSG repo, whose README was copied into this one.
 
 ## Priorities
-*As of: 2026-12-24 23:26*
+*As of: 2026-12-24 23:55*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The reset script's results at each reset are confirmed or corrected
-*At every reset the script skips the whole iteration, so nothing is simulated or recorded there. Found by reading; not run.*
+### #1 The saved Prev-reset results match the corrected reset script
+*The reset script skipped the iteration at each reset; it is fixed and tested. One saved data file and two saved figures still come from the old version.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** `Functions/script_resetILC_InDrift_OutWhiteNoise.m:91-94` uses `continue` at iterations 129, 257 and so on. Both error results stay 0 there, and a log plot leaves those points out. Iteration 130 then learns from the error of iteration 128, which still holds the drift from before the reset. The file's first line also names another script.
-- **Why:** The figures comparing classical and reset ILC may miss the error at the reset itself, which is where a reset costs most.
-- **How:** Small test: run a copy with 1 run and 512 iterations, and look at `true_error_mse([128 129 130 257])`; zeros at 129 and 257 confirm it. The same check on the two saved reset files shows whether the figures are affected.
-- **Then:** Sean says what a reset should do; Claude fixes the script, and the reset data and figures are made again if needed.
+- **What:** `Data/20250218_InDrift0p02_OutWhite0p0004_Reset.mat`, and the Prev-reset curves in `Figures/ilc_TrueMSE_Reset` and `Figures/ilc_TrueMSE_Reset2`, miss the error at 255 resets and show it slightly too high just after. Details: `Documents/Documentation_AnalysisOfILC_resetFix.md`.
+- **Why:** The figures compare the ways to reset, and the point of the reset is the one missing.
+- **How:** Run the corrected script in full, hidden, saving under a new name; draw both figures again beside the old ones.
+- **Then:** Sean compares, and decides whether the new files replace the old.
 - **Next by:** Sean
-- **Next:** Answer Q003 (what a reset iteration should do) and Q002 (first goal).
-- **Sean's part:** Light: one answer
-- **Duration:** Claude 20 min for the test, Sean 5 min
-- **Can start:** after Q002
-- **Waits on:** Q002, Q003
-- **As of:** 2026-12-24 23:26
+- **Next:** Answer Q005 (run the full simulation?).
+- **Sean's part:** Light: one answer, then a look at two figures
+- **Duration:** Claude 1 to 3 hours of computing (estimated from short runs), Sean 10 min
+- **Can start:** after Q005
+- **Waits on:** Q005
+- **As of:** 2026-12-24 23:55
 - **ID:** W002
 
-### #2 Each saved data file can be rebuilt by a committed script
-*The plots load 15 saved files, but no script here writes them as it stands. Found by a search for save commands.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** The error (MSE) script and the reset script have no `save`; the AVAR script's is commented out (`Functions/script_classicalILC_InDrift_OutWhiteNoise_AVAR.m:159-163`). Settings are changed by hand for each file, and `Data/README_DATA.md` is an unfilled template, so which settings made which file is known only from the file names.
-- **Why:** The kit's rule is that derived data must be reproducible; today a wrong file could not be noticed or replaced.
-- **How:** Read the settings stored in the files, write them into `Data/README_DATA.md`, and add one switch that saves each case.
-- **Then:** Sean decides whether any case is worth running again in full.
-- **Next by:** Sean
-- **Next:** Answer Q002 (first goal).
-- **Sean's part:** Light: one answer, later a review
-- **Duration:** Claude 30 min without the long runs, Sean 10 min
-- **Can start:** after Q002
-- **Waits on:** Q002
-- **As of:** 2026-12-24 23:26
-- **ID:** W003
-
-### #3 The README describes this repo
-*README.md is the BreakDataIntoLaps README, unchanged since the first commit. The code it describes was removed on 2024-01-13.*
+### #2 The README describes this repo
+*Claude wrote a new README from the scripts, in place of the BreakDataIntoLaps copy. Both plot scripts, the test and the simulations (shortened) were run.*
 - **Status:** Waiting
 - **Goal:** G2
-- **What:** Title, purpose, clone address, demo script, functions, dependencies and pictures all belong to BreakDataIntoLaps; none of its functions or pictures is here.
-- **Why:** A visitor is told this repo breaks driving data into laps, and to run a demo that does not exist.
-- **How:** Replace it with a README for this repo, on the basis Sean picks.
-- **Then:** Sean reviews and merges it.
+- **What:** Sean reviews `README.md`: is the purpose right, and is anything missing? The paper or thesis is not named yet.
+- **Why:** It is the first thing a visitor reads, and Claude could take the purpose only from the code.
+- **How:** Read it in the pull request, with its two pictures.
+- **Then:** Claude makes the changes; the merge finishes it.
 - **Next by:** Sean
-- **Next:** Answer Q001 (what the new README is based on).
-- **Sean's part:** Light: one answer, then a review
-- **Duration:** Claude 15 min, Sean 10 min
-- **Can start:** after Q001
-- **Waits on:** Q001
-- **As of:** 2026-12-24 23:26
+- **Next:** Review the README in the pull request, and answer Q006 (paper or thesis).
+- **Sean's part:** Light: about 10 minutes of reading
+- **Duration:** Claude 10 min for changes, Sean 10 min
+- **Can start:** now
+- **Waits on:** Sean's review
+- **As of:** 2026-12-24 23:55
 - **ID:** W001
 
-### #4 The AVAR functions here match AllanVarianceClassLibrary, with its fixes
-*Two small faults show in the copies here. The library's own session reports the first in its functions too. Found by reading; not run.*
-- **Status:** Waiting
+### #3 The AVAR functions here match AllanVarianceClassLibrary, with its fixes
+*Two faults in the copies are confirmed by a run. The Kit reports the first as fixed on the library's branch, not yet released; the second was sent to it as a request.*
+- **Status:** Blocked
 - **Goal:** G1
-- **What:** `Functions/fcn_AVAR_favar.m:65` expects "N >= 5" but the checker says "N >= 3" (`fcn_AVAR_checkInputsToFunctions.m:220`), so a wrong input stops with "Assertion failed". With the debug flag on (it is off), `fcn_AVAR_favar`, `fcn_AVAR_avarRandomWalk` and `fcn_AVAR_avarWhiteNoise` plot to `fig_num`, which is not set then.
-- **Why:** The copies must follow the library; the two are not yet compared. The library also reports wrong results for interval lists that start at 4 or higher; the scripts here start at 1, so that does not touch them.
-- **How:** Compare the 6 copies with the library once reading it is approved. Small test for the message: call `fcn_AVAR_favar([1;2],1)`.
-- **Then:** Differences go to the library as a change request; the copies here are replaced after its release.
-- **Next by:** Sean
-- **Next:** Answer Q004 (may sessions here read the library's folder?).
-- **Sean's part:** Light: one answer and one line in `CLAUDE.local.md`
-- **Duration:** Claude 10 min, Sean 5 min
-- **Can start:** after Q004
-- **Waits on:** Q004
-- **As of:** 2026-12-24 23:26
+- **What:** (1) A wrong input to `fcn_AVAR_favar` stops with "Assertion failed" and not with its message. (2) With the debug flag on, three functions stop at an unset figure number. The copies are not compared with the library: reading its folder from here is not granted.
+- **Why:** The copies must follow the library (D003). Normal use is not affected.
+- **How:** Replace the 6 copies with the ones in the library's release, then run `script_test_ILC_scripts`.
+- **Then:** Claude tells Sean if any result changes.
+- **Next by:** AllanVarianceClassLibrary
+- **Next:** Answer request REQ_AnalysisOfILC_W004, and name the release with the fixes.
+- **Sean's part:** Unattended: none here
+- **Duration:** Claude 10 min
+- **Can start:** after the library's release
+- **Waits on:** AllanVarianceClassLibrary: REQ_AnalysisOfILC_W004
+- **As of:** 2026-12-24 23:55
 - **ID:** W004
 
-### #5 A quick test shows the simulations still give the same results
-*This repo has no test at all; the headers of 5 functions name test scripts that are not here.*
-- **Status:** Someday
-- **Goal:** G1
-- **What:** One small, fast test of the ILC loop with a known answer. Tests of the `fcn_AVAR_` functions belong to their home library.
-- **Why:** Any fix to the reset script needs something that shows the rest did not change.
-- **How:** The no-noise, no-drift case with few iterations: the error should fall from one iteration to the next.
-- **Then:** Claude runs it before each commit that changes a script.
-- **Next by:** Claude
-- **Next:** Write the test when work on the scripts begins.
-- **Sean's part:** Unattended: none
-- **Duration:** Claude 15 min
-- **Can start:** someday
-- **As of:** 2026-12-24 23:26
-- **ID:** W005
+### #4 CLAUDE.md says what is true after this batch
+*Some lines written at the setup are now out of date. Claude did not change that file on another session's message.*
+- **Status:** Waiting
+- **Goal:** G2
+- **What:** In `CLAUDE.md`: the README line under Purpose, Tests and "Rebuilding the saved data" under Commands, the `Images/` folder and the test under Layout, "UNCONFIRMED" at Init-reset, and the Gotchas on saving and on zeros at a reset.
+- **Why:** Every session reads this file first, and would be told there is no test.
+- **How:** One small edit, on a `claude/` branch.
+- **Then:** Sean sees it in the pull request.
+- **Next by:** Sean
+- **Next:** Answer Q007 (may Claude update these lines?).
+- **Sean's part:** Light: one answer
+- **Duration:** Claude 5 min, Sean 1 min
+- **Can start:** after Q007
+- **Waits on:** Q007
+- **As of:** 2026-12-24 23:55
+- **ID:** W006
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q001** What should the new README of AnalysisOfILC be based on? Today's is a copy of the BreakDataIntoLaps README (W001). (A) Claude writes it from the scripts and Sean reviews it. (B) Sean or Satya Prasad supplies the text, such as from the paper or thesis. (C) Only a short correct README now, the full one later.
-- **Q002** What is the first goal for AnalysisOfILC? The answer confirms or replaces draft goals G1 and G2; please also name the paper or thesis this code belongs to, if any. (A) Reproducible results: check the reset script, then the saved data (W002, W003). (B) The README first (W001). (C) Keep the repo as a finished record: only the README is corrected.
-- **Q003** What should the reset ILC script do in the iteration where it resets? Today it skips that iteration, so its error is recorded as 0 (W002). (A) Simulate it with the previous input and record its error, as the comment in the script says. (B) Simulate it starting again from the reference input. (C) Skipping is intended: mark the point as "no data" (NaN) instead of 0.
-- **Q004** May sessions in AnalysisOfILC read the AllanVarianceClassLibrary folder, to compare the 6 copied `fcn_AVAR_` functions with their home (W004)? (A) Yes, read only: Sean adds its path to the Approved folders in this repo's `CLAUDE.local.md`. (B) No: AllanVarianceClassLibrary's own session compares them.
+- **Q005** Should Claude run the corrected reset ILC simulation in full (roughly 1 to 3 hours, hidden), since one saved data file and two saved figures come from the faulty version (W002)? (A) Yes, saved under new names beside the old files, so Sean can compare them before anything is replaced. (B) No: the old files stay, with the known issue noted in the README.
+- **Q006** Which paper or thesis does the AnalysisOfILC code belong to? The README should name it (W001). It may also say why the drift is reset every 128 iterations; the scripts do not. (A) Sean names it. (B) None: the README stays as it is. (C) Ask Satya Prasad.
+- **Q007** May Claude update the lines of this repo's `CLAUDE.md` that this batch made out of date, such as "Tests: none" (W006)? (A) Yes, on the same branch, before the merge. (B) No: Sean edits them.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -116,7 +99,7 @@ Next IDs: Q005 · S001 · W006 · D004 · T001 · B001 · L001 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- none shown by a test yet; suspected ones are in W002 and W004
+- none; the reset fault (W002) is fixed and guarded by case 90001 of `Functions/script_test_ILC_scripts.m`
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -124,7 +107,10 @@ Next IDs: Q005 · S001 · W006 · D004 · T001 · B001 · L001 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+- **Q004** (may sessions here read the AllanVarianceClassLibrary folder?): withdrawn. The Kit did not put it to Sean, and access is not granted; W004 waits for the library's release instead.
 
 ## Finished (newest first)
-- 2026-12-24 First session (skill bc-setup): `CLAUDE.md` filled in from the repo, records started; commit: see git log.
+- 2026-12-24 W003: `Data/README_DATA.md` says which script and settings make each data file, and the 3 simulation scripts have a save switch. Commit: see git log.
+- 2026-12-24 W005: `Functions/script_test_ILC_scripts.m`, a quick test of the 5 simulation scripts; all cases pass, and the reset case fails when the old fault is put back. Commit: see git log.
+- 2026-12-24 First session (skill bc-setup): `CLAUDE.md` filled in from the repo, records started; commit 1a2453d.
 - 2026-12-24 Project set up from Claude_BrennanStarterKit (core, matlab).
