@@ -1,5 +1,5 @@
 # Work queue: AnalysisOfILC   (updated 2026-12-25)
-Next IDs: Q011 · S001 · W011 · D012 · T002 · B001 · L001 · R001
+Next IDs: Q011 · S001 · W012 · D012 · T002 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -103,6 +103,7 @@ Next IDs: Q011 · S001 · W011 · D012 · T002 · B001 · L001 · R001
 - **Q004** (may sessions here read the AllanVarianceClassLibrary folder?): withdrawn; W004 used the library's release instead.
 
 ## Finished (newest first)
+- 2026-12-29 W011: answered REQ_0_AllanVarianceRoot_W002, a check of this repo's row in the overview of the Allan variance repos; no corrections, no code change.
 - 2026-12-25 `CLAUDE.md` updated for the night's work (Sean, Q010, D011); commit: see git log.
 - 2026-12-25 W010: the library's input check no longer prints a warning, in release AVAR_2026_12_25b. Checked here: demo 2 and the plot script print none, and the quick test passes.
 - 2026-12-25 W009: the seven error files of 2025 match one full rerun to about 14 digits; commit 5526ead.
